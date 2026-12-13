@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyFlow — Focus. Learn. Grow.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+JP:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261213-account-deletion" />
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
+      <div class="auth-card">
+        <a class="brand auth-brand" href="#" aria-label="StudyFlow">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 18.5v2Z"/></svg>
+          </span>
+          <span class="brand-name">Study<strong>Flow</strong></span>
+        </a>
+        <span class="eyebrow">YOUR STUDY SPACE</span>
+        <div id="authPanel">
+          <h1 id="authTitle">おかえりなさい</h1>
+          <p class="auth-intro">メールアドレス、Google、Apple、Microsoftでログインできます。</p>
+          <div class="auth-tabs" role="tablist" aria-label="認証方法">
+            <button class="auth-tab active" id="loginTab" type="button" role="tab" aria-selected="true">ログイン</button>
+            <button class="auth-tab" id="signupTab" type="button" role="tab" aria-selected="false">新規登録</button>
+          </div>
+          <form id="authForm">
+            <label>メールアドレス
+              <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
+            </label>
+            <label>パスワード
+              <input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="8文字以上" />
+            </label>
+            <button class="auth-submit" id="authSubmit" type="submit">ログイン</button>
+          </form>
+          <div class="auth-divider"><span>または</span></div>
+          <div class="oauth-actions" aria-label="外部アカウントで続行">
+            <button class="oauth-button" type="button" data-oauth-provider="google">Googleで続行</button>
+            <button class="oauth-button" type="button" data-oauth-provider="apple">Appleで続行</button>
+            <button class="oauth-button" type="button" data-oauth-provider="microsoft">Microsoftで続行</button>
+          </div>
+          <button class="forgot-password" id="forgotPassword" type="button">パスワードをお忘れですか？</button>
+          <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+          <p class="auth-setup" id="authSetup" hidden>
+            SupabaseのProject URLと公開用anon keyを<code>supabase-config.js</code> に設定し、更新後の<code>supabase-schema.sql</code> をSQL Editorで実行してください。
+          </p>
+          <p class="download-entry"><a href="./download.html">Web版の利用方法・端末への追加方法を見る</a></p>
+        </div>
+        <section id="mfaPanel" hidden aria-labelledby="mfaTitle">
+          <h1 id="mfaTitle">認証アプリを設定</h1>
+          <p class="auth-intro" id="mfaInstructions"></p>
+          <div class="mfa-qr-area" id="mfaQrArea" hidden>
+            <img id="mfaQrCode" alt="認証アプリで読み取るQRコード" />
+            <p>QRコードを読み取れない場合は、このキーを認証アプリに入力してください。<br /><code id="mfaSecret"></code></p>
+          </div>
+          <form id="mfaForm">
+            <label>認証アプリの6桁コード
+              <input id="mfaCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="123456" />
+            </label>
+            <button class="auth-submit" id="mfaSubmit" type="submit">確認して続行</button>
+          </form>
+          <p class="auth-message" id="mfaMessage" role="status" aria-live="polite"></p>
+          <button class="forgot-password" id="mfaSignOut" type="button">ログアウト</button>
+        </section>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="StudyFlow">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 18.5v2Z"/></svg>
+        </span>
+        <span class="brand-name">Study<strong>Flow</strong></span>
+      </a>
+
+      <nav class="nav" aria-label="メインナビゲーション">
+        <button class="nav-item active" data-view="today">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+          <span>今日</span>
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>
+          <span>カレンダー</span>
+        </button>
+        <button class="nav-item" data-view="subjects">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 22H20v-5"/></svg>
+          <span>科目</span>
+        </button>
+        <button class="nav-item" data-view="stats">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/></svg>
+          <span>統計</span>
+        </button>
+        <button class="nav-item" data-view="notes">
+          <svg viewBox="0 0 24 24"><path d="m4 20 4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m14.8 7.2 3 3"/></svg>
+          <span>手書きノート</span>
+        </button>
+        <button class="nav-item" data-view="billing">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+          <span>プラン管理</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06A1.7 1.7 0 0 0 16.4 18a1.7 1.7 0 0 0-1 .6l-.02.05V20h-2v-1.35l-.02-.05a1.7 1.7 0 0 0-1-.6 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.4 15a1.7 1.7 0 0 0-.6-1l-.05-.02H7v-2h1.75l.05-.02a1.7 1.7 0 0 0 .6-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.42 7.6l.06.06A1.7 1.7 0 0 0 12.36 7.3a1.7 1.7 0 0 0 1-.6l.02-.05V5h2v1.65l.02.05a1.7 1.7 0 0 0 1 .6 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19.4 9.3a1.7 1.7 0 0 0 .6 1l.05.02H22v2h-1.95l-.05.02a1.7 1.7 0 0 0-.6 1Z"/></svg>
+          <span>設定</span>
+        </button>
+        <div class="profile">
+          <div class="avatar">ゆ</div>
+          <div>
+            <strong id="profileEmail">学習アカウント</strong>
+            <small id="profilePlan">Freeプラン</small>
+          </div>
+          <button class="sign-out" id="signOut" type="button">ログアウト</button>
+        </div>
+        <button class="account-delete-link" type="button" data-open-delete-account>退会手続き</button>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <button class="date-nav" id="prevDate" aria-label="前の日">‹</button>
+        <div class="date-heading" id="dateHeading">
+          <span class="eyebrow">TODAY</span>
+          <h1 id="dateTitle">2026年12月13日（日）</h1>
+        </div>
+        <div class="notes-heading" id="notesHeading" hidden>
+          <span class="eyebrow">HANDWRITING</span>
+          <h1>手書きノート</h1>
+        </div>
+        <div class="billing-heading" id="billingHeading" hidden>
+          <span class="eyebrow">SUBSCRIPTION</span>
+          <h1>プラン管理</h1>
+        </div>
+        <button class="date-nav" id="nextDate" aria-label="次の日">›</button>
+        <button class="add-task" id="openModal">
+          <span>＋</span> タスクを追加
+        </button>
+        <button class="add-book" id="openBookModal" type="button">参考書を登録</button>
+        <button class="mobile-delete-account" type="button" data-open-delete-account>退会</button>
+      </header>
+
+      <p class="sync-status" id="syncStatus" role="status" aria-live="polite">アカウントのデータを読み込んでいます…</p>
+
+      <div class="dashboard" id="dashboard">
+        <section class="left-column">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">TODAY'S TASKS</span>
+              <h2>今日のタスク</h2>
+            </div>
+            <span class="task-count" id="taskCount">0 / 0</span>
+          </div>
+
+          <div class="task-list" id="taskList"></div>
+        </section>
+
+        <aside class="right-column">
+          <div class="insights-tabs">
+            <button class="insight-tab active" data-tab="progress" role="tab" aria-selected="true">進捗</button>
+            <button class="insight-tab" data-tab="exams" role="tab" aria-selected="false">試験予定</button>
+            <button class="insight-tab" data-tab="books" role="tab" aria-selected="false">参考書</button>
+            <button class="insight-tab" data-tab="wbs" role="tab" aria-selected="false">WBS</button>
+          </div>
+
+          <div class="insight-panel active" id="progressPanel" role="tabpanel">
+            <section class="progress-card">
+              <div class="card-heading">
+                <h2>今週の進捗</h2>
+                <span>月〜日</span>
+              </div>
+              <div class="goal-line">
+                <span>週の目標</span>
+                <strong><span id="weeklyActual">0h</span> <small>/ <span id="weeklyTarget">20h</span></small></strong>
+              </div>
+              <div class="goal-track" id="goalTrack" aria-label="目標達成率 0%">
+                <span id="goalBar" style="width:0%"></span>
+              </div>
+              <div class="week-chart" id="weekChart" aria-label="今週の学習時間">
+              </div>
+              <div class="progress-summary">
+                <div><strong><span id="weekHours">0</span><span>h</span></strong><small>今週の学習時間</small></div>
+                <div><strong><span id="weekPercent">0</span><span>%</span></strong><small>目標達成率</small></div>
+              </div>
+            </section>
+
+            <section class="subject-card">
+              <div class="card-heading">
+                <h2>科目別の進捗</h2>
+                <button aria-label="科目を編集">•••</button>
+              </div>
+              <div id="subjectProgress"></div>
+            </section>
+          </div>
+
+          <div class="insight-panel" id="examPanel" role="tabpanel">
+            <section class="exam-card">
+              <div class="card-heading">
+                <h2>試験予定</h2>
+                <button id="openExamModal" aria-label="試験を追加">＋</button>
+              </div>
+              <div class="exam-list" id="examList"></div>
+            </section>
+          </div>
+
+          <div class="insight-panel" id="booksPanel" role="tabpanel">
+            <section class="book-card">
+              <div class="card-heading">
+                <h2>参考書ライブラリ</h2>
+                <button id="openBookModalPanel" aria-label="参考書を登録">＋</button>
+              </div>
+              <div class="book-list" id="bookList"></div>
+            </section>
+          </div>
+
+          <div class="insight-panel" id="wbsPanel" role="tabpanel">
+            <section class="wbs-card">
+              <div class="card-heading">
+                <h2>WBS進捗</h2>
+                <button id="openWbsModal" aria-label="WBS項目を追加">＋</button>
+              </div>
+              <p class="wbs-help">階層を作成し、各項目の進捗率を個別に更新できます。</p>
+              <div class="wbs-list" id="wbsList"></div>
+            </section>
+          </div>
+
+          <section class="timer-card">
+            <div class="timer-heading">
+              <span class="eyebrow">FOCUS TIMER</span>
+              <button id="timerMenu" aria-label="タイマー設定">•••</button>
+            </div>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <button class="timer-button" id="timerButton">
+              <span id="timerButtonIcon">▶</span>
+              <span id="timerButtonText">集中を開始</span>
+            </button>
+          </section>
+        </aside>
+      </div>
+
+      <section class="handwriting-view" id="handwritingView" hidden aria-labelledby="handwritingTitle">
+        <div class="handwriting-layout">
+          <aside class="handwriting-library">
+            <div class="handwriting-library-heading">
+              <h2 id="handwritingTitle">ノート</h2>
+              <button class="secondary-button" id="newHandwritingNote" type="button">新規</button>
+            </div>
+            <div class="handwriting-note-list" id="handwritingNoteList"></div>
+          </aside>
+          <section class="handwriting-editor" aria-label="手書きノート編集">
+            <div class="handwriting-toolbar">
+              <label class="handwriting-title-field">ノート名
+                <input id="handwritingTitleInput" type="text" maxlength="120" placeholder="ノート名を入力" />
+              </label>
+              <div class="drawing-tools" role="group" aria-label="描画ツール">
+                <button class="drawing-tool active" type="button" data-drawing-tool="pen" aria-pressed="true" title="ペン">ペン</button>
+                <button class="drawing-tool" type="button" data-drawing-tool="eraser" aria-pressed="false" title="消しゴム">消しゴム</button>
+                <label class="drawing-color-label">色<input id="handwritingColor" type="color" value="#20202a" aria-label="ペンの色" /></label>
+                <label class="drawing-thickness-label">太さ
+                  <input id="handwritingThickness" type="range" min="1" max="12" step="1" value="4" aria-label="ペンの太さ" />
+                  <output id="handwritingThicknessValue" for="handwritingThickness">4px</output>
+                </label>
+                <button class="drawing-tool" id="undoHandwriting" type="button" title="元に戻す">元に戻す</button>
+                <button class="drawing-tool" id="clearHandwriting" type="button">全消去</button>
+                <button class="handwriting-save" id="saveHandwriting" type="button">保存</button>
+              </div>
+            </div>
+            <div class="handwriting-canvas-frame">
+              <canvas id="handwritingCanvas" aria-label="手書き入力エリア。Apple Pencilなどのスタイラスまたは指で描画できます。"></canvas>
+            </div>
+            <div class="handwriting-footer">
+              <p id="handwritingStatus" role="status" aria-live="polite">ペンまたは指で書き、保存してください。</p>
+              <span>Apple Pencil・スタイラス・タッチ対応</span>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="billing-view" id="billingView" hidden aria-labelledby="billingTitle">
+        <div class="billing-summary">
+          <div>
+            <span class="eyebrow">LOCAL DEMO</span>
+            <h2 id="billingTitle">現在のプラン</h2>
+            <p id="billingCurrentPlan">Freeプラン</p>
+          </div>
+          <strong class="local-demo-badge">ローカル・決済なし</strong>
+        </div>
+        <div class="billing-offers">
+          <article class="billing-offer">
+            <span class="eyebrow">FREE</span>
+            <h3>Free</h3>
+            <p class="billing-price">¥0</p>
+            <span class="billing-price-note">無料プランのデモ</span>
+            <button class="secondary-button" type="button" data-demo-plan="free">Freeに変更</button>
+          </article>
+          <article class="billing-offer">
+            <span class="eyebrow">PLUS</span>
+            <h3>Plus 月額</h3>
+            <p class="billing-price">¥480 / 月</p>
+            <span class="billing-price-note">仮価格・実課金なし</span>
+            <button class="handwriting-save" type="button" data-demo-plan="plus_monthly">月額を試す</button>
+          </article>
+          <article class="billing-offer">
+            <span class="eyebrow">PLUS</span>
+            <h3>Plus 年額</h3>
+            <p class="billing-price">¥4,800 / 年</p>
+            <span class="billing-price-note">仮価格・実課金なし</span>
+            <button class="handwriting-save" type="button" data-demo-plan="plus_yearly">年額を試す</button>
+          </article>
+        </div>
+        <p class="billing-note">プラン切替はこのブラウザー内だけに保存され、決済・契約・管理者への入金は発生しません。料金は設計案の仮価格です。</p>
+        <p class="billing-message" id="billingMessage" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <dialog id="taskModal">
+      <form method="dialog" id="taskForm">
+        <div class="modal-heading">
+          <div>
+            <span class="eyebrow">NEW TASK</span>
+            <h2>タスクを追加</h2>
+          </div>
+          <button type="button" class="modal-close" id="closeModal" aria-label="閉じる">×</button>
+        </div>
+        <label>タスク名<input id="taskName" required placeholder="例：英単語の復習" /></label>
+        <div class="form-grid">
+          <label>科目<select id="taskSubject"><option>数学</option><option>英語</option><option>物理</option><option>化学</option></select></label>
+          <label>予定時間（分）<input id="taskMinutes" type="number" min="5" step="5" value="30" /></label>
+        </div>
+        <label class="exam-type-field">予定日<input id="taskDate" type="date" required /></label>
+        <button class="modal-submit" type="submit">タスクを追加</button>
+      </form>
+    </dialog>
+
+    <dialog id="examModal">
+      <form method="dialog" id="examForm">
+        <div class="modal-heading">
+          <div>
+            <span class="eyebrow">NEW EXAM</span>
+            <h2>試験予定を追加</h2>
+          </div>
+          <button type="button" class="modal-close" id="closeExamModal" aria-label="閉じる">×</button>
+        </div>
+        <label>試験名<input id="examName" required placeholder="例：英語定期試験" /></label>
+        <div class="form-grid">
+          <label>試験日<input id="examDate" type="date" required value="2026-12-18" /></label>
+          <label>時間（分）<input id="examMinutes" type="number" min="10" step="10" value="60" /></label>
+        </div>
+        <label class="exam-type-field">区分
+          <select id="examType">
+            <option value="school">学校</option>
+            <option value="mock">模試</option>
+            <option value="other">その他</option>
+          </select>
+        </label>
+        <button class="modal-submit" type="submit">試験予定を追加</button>
+      </form>
+    </dialog>
+
+    <dialog id="bookModal">
+      <form method="dialog" id="bookForm">
+        <div class="modal-heading">
+          <div>
+            <span class="eyebrow">BOOK LIBRARY</span>
+            <h2>参考書を登録</h2>
+          </div>
+          <button type="button" class="modal-close" id="closeBookModal" aria-label="閉じる">×</button>
+        </div>
+        <p class="book-import-help">ISBN検索・カメラ読み取り、PDF/EPUBのメタデータ、表紙OCR、手入力に対応。ファイルはブラウザー内で解析し、アップロードしません。</p>
+        <label>ISBN
+          <div class="isbn-controls">
+            <input id="bookIsbn" inputmode="numeric" autocomplete="off" placeholder="978XXXXXXXXXX" />
+            <button type="button" class="secondary-button" id="lookupIsbn">ISBN検索</button>
+            <button type="button" class="secondary-button" id="scanIsbn">カメラ</button>
+          </div>
+        </label>
+        <video id="isbnVideo" class="isbn-video" playsinline hidden></video>
+        <label class="book-file-field">PDFまたはEPUB
+          <input id="bookDocument" type="file" accept=".pdf,.epub,application/pdf,application/epub+zip" />
+        </label>
+        <label class="book-file-field">表紙画像（OCR）
+          <input id="bookCover" type="file" accept="image/*" />
+        </label>
+        <div class="form-grid book-form-grid">
+          <label>書名<input id="bookTitle" maxlength="200" required /></label>
+          <label>著者<input id="bookAuthor" maxlength="160" /></label>
+        </div>
+        <div class="form-grid book-form-grid">
+          <label>科目
+            <select id="bookSubject">
+              <option>数学</option><option>英語</option><option>物理</option><option>化学</option><option>その他</option>
+            </select>
+          </label>
+          <label>ページ数<input id="bookPageCount" type="number" min="1" max="100000" /></label>
+        </div>
+        <p class="book-import-status" id="bookImportStatus" role="status" aria-live="polite"></p>
+        <button class="modal-submit" id="saveBook" type="submit">参考書を保存</button>
+      </form>
+    </dialog>
+
+    <dialog id="wbsModal">
+      <form method="dialog" id="wbsForm">
+        <div class="modal-heading">
+          <div>
+            <span class="eyebrow">WORK BREAKDOWN STRUCTURE</span>
+            <h2>WBS項目を追加</h2>
+          </div>
+          <button type="button" class="modal-close" id="closeWbsModal" aria-label="閉じる">×</button>
+        </div>
+        <label>項目名<input id="wbsTitle" maxlength="200" required placeholder="例：代数の基礎を完成する" /></label>
+        <label class="wbs-parent-field">親項目
+          <select id="wbsParent">
+            <option value="">親なし（最上位）</option>
+          </select>
+        </label>
+        <label class="wbs-progress-field">進捗率（%）
+          <input id="wbsProgress" type="number" min="0" max="100" step="1" value="0" required />
+        </label>
+        <p class="wbs-form-message" id="wbsFormMessage" role="status" aria-live="polite"></p>
+        <button class="modal-submit" type="submit">項目を追加</button>
+      </form>
+    </dialog>
+
+    <dialog id="deleteAccountModal" class="delete-account-modal" aria-labelledby="deleteAccountTitle">
+      <form id="deleteAccountForm">
+        <div class="modal-heading">
+          <div>
+            <span class="eyebrow">ACCOUNT DELETION</span>
+            <h2 id="deleteAccountTitle">StudyFlowを退会</h2>
+          </div>
+          <button class="modal-close" id="closeDeleteAccount" type="button" aria-label="閉じる">×</button>
+        </div>
+        <div class="delete-account-warning">
+          <p>退会すると、アカウントと次のアプリ内学習データを削除します。この操作は取り消せません。</p>
+          <ul>
+            <li>タスク・試験予定・学習記録</li>
+            <li>参考書・WBS・手書きノート</li>
+          </ul>
+          <p>バックアップや既に送信されたメール等は、各サービスの保持期間に従う場合があります。</p>
+          <p>現在のプラン切替は決済なしのデモです。将来、実課金の契約が有効な場合は契約先で解約してから退会してください。</p>
+          <p>確認のため、認証アプリの最新コードと「退会する」の入力が必要です。</p>
+        </div>
+        <label>確認文字列「退会する」を入力
+          <input id="deleteAccountPhrase" type="text" autocomplete="off" required />
+        </label>
+        <label>認証アプリの6桁コード
+          <input id="deleteAccountTotp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="123456" />
+        </label>
+        <p class="delete-account-message" id="deleteAccountMessage" role="status" aria-live="polite"></p>
+        <div class="delete-account-actions">
+          <button class="delete-account-cancel" id="cancelDeleteAccount" type="button">キャンセル</button>
+          <button class="delete-account-confirm" id="confirmDeleteAccount" type="submit" disabled>退会してデータを削除</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js?v=20261213-account-deletion"></script>
+  </body>
+</html>

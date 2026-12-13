@@ -1,0 +1,7 @@
+project_id = "htrnsnfdvmjnqtpmggtf"
+
+[functions.signup-notifications]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = true

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7fa" />
+    <meta name="description" content="StudyFlowの学習プランナー機能をデモで紹介。Web版の利用方法と、スマートフォン・タブレット・PCでの追加方法をご案内します。" />
+    <title>StudyFlow — Web版を使う</title>
+    <link rel="stylesheet" href="download.css" />
+  </head>
+  <body>
+    <header class="download-header">
+      <a class="brand" href="./index.html" aria-label="StudyFlow ホーム">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 18.5v2Z"/></svg>
+        </span>
+        <span class="brand-name">Study<strong>Flow</strong></span>
+      </a>
+      <a class="header-link" href="./index.html">アプリへ戻る</a>
+    </header>
+
+    <main>
+      <section class="download-hero" aria-labelledby="downloadTitle">
+        <span class="eyebrow">YOUR STUDY SPACE</span>
+        <h1 id="downloadTitle">学びを、いつもの端末に。</h1>
+        <p>StudyFlowはブラウザーから使える学習プランナーです。アプリのダウンロードは不要で、Windows PC・MacBook・スマートフォン・タブレットからアクセスできます。</p>
+        <a class="primary-link" href="./index.html">
+          Web版を開く
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <p class="hero-caption">現在ご利用いただけるのはWeb版です。公式ストア版は準備中です。</p>
+      </section>
+
+      <section class="demo-section" aria-labelledby="demoTitle">
+        <div class="section-heading">
+          <span class="eyebrow">PRODUCT DEMO</span>
+          <h2 id="demoTitle">学習の進み具合を、ひと目で。</h2>
+          <p>目標、今日のタスク、WBSの進捗をまとめて確認できます。</p>
+        </div>
+        <div class="demo-window">
+          <div class="demo-window-bar" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <strong>StudyFlow <small>画面デモ</small></strong>
+          </div>
+          <div class="demo-dashboard">
+            <div class="demo-dashboard-heading">
+              <div>
+                <span class="demo-overline">YOUR PLAN · SAMPLE</span>
+                <h3>今日の学習</h3>
+              </div>
+              <span class="demo-date">12月13日（日）</span>
+            </div>
+            <div class="demo-summary-grid">
+              <article class="demo-stat">
+                <span>今週の学習時間</span>
+                <strong>8.5<small> / 12時間</small></strong>
+                <div class="demo-progress" role="img" aria-label="週の目標の71パーセントを達成"><span></span></div>
+                <small class="demo-stat-note">目標達成率 71%</small>
+              </article>
+              <article class="demo-stat">
+                <span>WBS 全体の進捗</span>
+                <strong>68<small>%</small></strong>
+                <div class="demo-progress demo-progress-green" role="img" aria-label="WBSの進捗68パーセント"><span></span></div>
+                <small class="demo-stat-note">数学 基礎固め</small>
+              </article>
+            </div>
+            <div class="demo-content-grid">
+              <section class="demo-panel" aria-labelledby="demoChartTitle">
+                <div class="demo-panel-heading">
+                  <h4 id="demoChartTitle">週間の学習</h4>
+                  <span>サンプル</span>
+                </div>
+                <div class="week-chart" role="img" aria-label="曜日別の学習時間サンプル。月曜日から日曜日まで">
+                  <div class="chart-column"><span class="chart-bar"></span><small>月</small></div>
+                  <div class="chart-column"><span class="chart-bar"></span><small>火</small></div>
+                  <div class="chart-column"><span class="chart-bar"></span><small>水</small></div>
+                  <div class="chart-column"><span class="chart-bar"></span><small>木</small></div>
+                  <div class="chart-column"><span class="chart-bar"></span><small>金</small></div>
+                  <div class="chart-column"><span class="chart-bar"></span><small>土</small></div>
+                  <div class="chart-column"><span class="chart-bar"></span><small>日</small></div>
+                </div>
+              </section>
+              <section class="demo-panel" aria-labelledby="demoTasksTitle">
+                <div class="demo-panel-heading">
+                  <h4 id="demoTasksTitle">今日のタスク</h4>
+                  <span>2 / 3 完了</span>
+                </div>
+                <ul class="demo-task-list">
+                  <li><span class="demo-check" aria-hidden="true">✓</span><span>英単語を30個復習</span><small>完了</small></li>
+                  <li><span class="demo-check" aria-hidden="true">✓</span><span>数学の問題集  p.24–28</span><small>完了</small></li>
+                  <li><span class="demo-check demo-check-pending" aria-hidden="true"></span><span>物理の公式を整理</span><small>25分</small></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+        <p class="demo-caption">画面デモの数値・タスクはサンプルです。実際の利用時はご自身の学習データが表示されます。</p>
+      </section>
+
+      <section class="task-create-demo" aria-labelledby="taskDemoTitle">
+        <div class="section-heading">
+          <span class="eyebrow">ADD A TASK</span>
+          <h2 id="taskDemoTitle">スマホでもPC・Macでも、タスク追加はかんたん。</h2>
+          <p>端末ごとの画面で「＋ タスク追加」を押して、サンプルタスクを登録してみましょう。</p>
+        </div>
+        <div class="task-device-grid">
+          <article class="task-demo-device">
+            <div class="device-demo-title">
+              <span class="device-type-label">PC / MAC</span>
+              <h3>PC・MacのWebブラウザー</h3>
+            </div>
+            <div class="pc-app-frame">
+              <div class="pc-app-titlebar"><span class="mini-brand-mark">S</span><strong>StudyFlow</strong><span>今日の学習</span></div>
+              <div class="pc-app-workspace">
+                <nav class="pc-demo-sidebar" aria-label="PC・Macデモ画面">
+                  <span class="pc-demo-nav-active">今日</span>
+                  <span>カレンダー</span>
+                  <span>科目</span>
+                </nav>
+                <div class="pc-demo-main">
+                  <div class="task-demo-toolbar">
+                    <div><small>12月13日（日）</small><h4>今日のタスク</h4></div>
+                    <details class="task-demo-create">
+                      <summary>＋ タスク追加</summary>
+                      <form class="task-demo-form">
+                        <label>タスク名<input name="title" maxlength="160" required placeholder="例：英単語を復習" /></label>
+                        <div class="task-demo-fields">
+                          <label>科目
+                            <select name="subject">
+                              <option>数学</option><option>英語</option><option>物理</option><option>化学</option>
+                            </select>
+                          </label>
+                          <label>予定時間（分）<input name="minutes" type="number" min="5" max="1440" step="5" value="30" required /></label>
+                        </div>
+                        <label>予定日<input name="date" type="date" required /></label>
+                        <button type="submit">このデモに追加</button>
+                      </form>
+                    </details>
+                  </div>
+                  <p class="task-demo-feedback" role="status" aria-live="polite"></p>
+                  <ul class="demo-task-list task-demo-list" data-demo-list="pc">
+                    <li><span class="demo-check" aria-hidden="true">✓</span><span>英単語を30個復習</span><small>完了</small></li>
+                    <li><span class="demo-check demo-check-pending" aria-hidden="true"></span><span>物理の公式を整理</span><small>25分</small></li>
+                  </ul>
+                  <p class="task-demo-count"><span data-demo-count>2</span>件のサンプルタスク</p>
+                </div>
+              </div>
+            </div>
+            <p class="device-instruction">PC・Macのブラウザーで「＋ タスク追加」を押し、タスク名・科目・時間・予定日を入力します。</p>
+          </article>
+
+          <article class="task-demo-device">
+            <div class="device-demo-title">
+              <span class="device-type-label">MOBILE</span>
+              <h3>スマートフォン</h3>
+            </div>
+            <div class="phone-demo-frame">
+              <div class="phone-speaker" aria-hidden="true"></div>
+              <div class="phone-demo-screen">
+                <div class="phone-status-bar" aria-hidden="true"><span>9:41</span><span>•••</span></div>
+                <div class="phone-demo-heading">
+                  <div><small>12月13日（日）</small><h4>今日のタスク</h4></div>
+                  <details class="task-demo-create phone-task-create">
+                    <summary aria-label="タスク追加">＋</summary>
+                    <form class="task-demo-form">
+                      <label>タスク名<input name="title" maxlength="160" required placeholder="例：英単語を復習" /></label>
+                      <div class="task-demo-fields">
+                        <label>科目
+                          <select name="subject">
+                            <option>数学</option><option>英語</option><option>物理</option><option>化学</option>
+                          </select>
+                        </label>
+                        <label>予定時間（分）<input name="minutes" type="number" min="5" max="1440" step="5" value="30" required /></label>
+                      </div>
+                      <label>予定日<input name="date" type="date" required /></label>
+                      <button type="submit">このデモに追加</button>
+                    </form>
+                  </details>
+                </div>
+                <p class="task-demo-feedback" role="status" aria-live="polite"></p>
+                <ul class="demo-task-list task-demo-list" data-demo-list="mobile">
+                  <li><span class="demo-check" aria-hidden="true">✓</span><span>英単語を30個復習</span><small>完了</small></li>
+                  <li><span class="demo-check demo-check-pending" aria-hidden="true"></span><span>物理の公式を整理</span><small>25分</small></li>
+                </ul>
+                <p class="task-demo-count"><span data-demo-count>2</span>件のサンプルタスク</p>
+              </div>
+            </div>
+            <p class="device-instruction">画面右上の「＋」を押すと、追加フォームが開きます。</p>
+          </article>
+        </div>
+        <p class="task-demo-disclaimer">ここで追加したタスクはデモ画面内だけに表示されます。アカウントやデータベースには保存されず、ページを再読み込みすると消去されます。</p>
+      </section>
+
+      <section class="features-section" aria-labelledby="featuresTitle">
+        <div class="section-heading">
+          <span class="eyebrow">FEATURES</span>
+          <h2 id="featuresTitle">計画から振り返りまで、ひとつに。</h2>
+          <p>毎日の学習を続けるための機能をまとめました。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-label">PLAN</span>
+            <h3>タスクとWBS</h3>
+            <p>学習項目を分解して整理。進捗率を記録し、取り組む内容を明確にします。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-label">TRACK</span>
+            <h3>目標と進捗グラフ</h3>
+            <p>週の学習目標と実績を見比べ、学習時間や達成状況を振り返れます。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-label">PREPARE</span>
+            <h3>試験・参考書の管理</h3>
+            <p>試験予定や参考書をまとめて、学習計画と一緒に確認できます。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-label">FOCUS</span>
+            <h3>集中タイマー</h3>
+            <p>学習時間を区切って取り組み、科目ごとの学習記録を残します。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-label">WRITE</span>
+            <h3>タブレット手書きノート</h3>
+            <p>ペンの色・太さを選んで書き込み。消しゴムや取り消しにも対応します。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-label">SECURE</span>
+            <h3>アカウント保護</h3>
+            <p>メール認証と認証アプリを使った二段階認証に対応。外部アカウント認証はプロバイダー設定後に利用できます。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="install-section" id="install" aria-labelledby="installTitle">
+        <div class="section-heading">
+          <span class="eyebrow">QUICK SETUP</span>
+          <h2 id="installTitle">端末に追加してすぐアクセス</h2>
+          <p>ブラウザーのメニューからホーム画面やアプリ一覧に追加できます。メニュー名はOS・ブラウザーのバージョンにより異なる場合があります。</p>
+        </div>
+        <div class="platform-grid">
+          <article class="platform-card">
+            <div class="platform-icon" aria-hidden="true">PC</div>
+            <h3>Windows</h3>
+            <ol>
+              <li>Microsoft EdgeでWeb版を開きます。</li>
+              <li>メニューから「アプリ」→「このサイトをアプリとしてインストール」を選びます。</li>
+              <li>画面の案内に従って追加します。</li>
+            </ol>
+            <p>インストール項目が表示されない場合は、ブラウザーのお気に入りに追加してご利用ください。</p>
+          </article>
+          <article class="platform-card">
+            <div class="platform-icon" aria-hidden="true">Mac</div>
+            <h3>MacBook</h3>
+            <ol>
+              <li>SafariでWeb版を開きます。</li>
+              <li>macOS Sonoma 14以降は、メニューの「ファイル」→「Dockに追加」を選びます。</li>
+              <li>Dockに追加したStudyFlowから開きます。</li>
+            </ol>
+            <p>「Dockに追加」がない場合は、ブックマークに追加してご利用ください。Mac専用アプリのダウンロードはありません。</p>
+          </article>
+          <article class="platform-card">
+            <div class="platform-icon" aria-hidden="true">A</div>
+            <h3>Android</h3>
+            <ol>
+              <li>ChromeでWeb版を開きます。</li>
+              <li>メニューから「アプリをインストール」または「ホーム画面に追加」を選びます。</li>
+              <li>確認画面で「インストール」または「追加」をタップします。</li>
+            </ol>
+            <p>表示される項目は端末やブラウザーによって異なります。</p>
+          </article>
+          <article class="platform-card">
+            <div class="platform-icon" aria-hidden="true">iOS</div>
+            <h3>iPhone・iPad</h3>
+            <ol>
+              <li>SafariでWeb版を開きます。</li>
+              <li>共有ボタンをタップし、「ホーム画面に追加」を選びます。</li>
+              <li>「追加」をタップします。</li>
+            </ol>
+            <p>Safariの共有メニューから追加してください。</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="availability-note" aria-labelledby="availabilityTitle">
+        <h2 id="availabilityTitle">ストア版について</h2>
+        <p>MacBookではSafariなどからWeb版を利用できますが、Mac専用アプリはありません。Google Play、Microsoft Store、App Storeにもまだ公開していません。公開後に公式リンクを掲載します。</p>
+      </aside>
+
+      <p class="data-note">このページは現在ローカル開発環境で表示されています。他の利用者へのWeb配布にはHTTPSでの公開が必要です。アカウントと学習データは、現在アプリに設定されているSupabaseプロジェクトを利用し、端末内だけで完結するオフライン版ではありません。</p>
+    </main>
+
+    <footer class="download-footer">
+      <span>Study<strong>Flow</strong></span>
+      <a href="./index.html">Web版を開く</a>
+    </footer>
+    <script src="download-demo.js" defer></script>
+  </body>
+</html>
